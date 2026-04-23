@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sem Bullying — Prevenção e Conscientização</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ==============================
+       VARIÁVEIS E RESET
+    ============================== */
+    :root {
+      --bg: #faf7f2;
+      --bg2: #f1ece3;
+      --card: #ffffff;
+      --text: #1a1208;
+      --muted: #6b5e4a;
+      --accent: #e05a2b;
+      --accent2: #2b7fe0;
+      --accent3: #27ae60;
+      --warn: #f39c12;
+      --border: #e2d9cc;
+      --shadow: 0 4px 24px rgba(26,18,8,.08);
+      --radius: 16px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ==============================
+       HEADER + NAV
+    ============================== */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      box-shadow: var(--shadow);
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--text); }
+    nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+    nav a {
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+    .nav-quiz {
+      background: var(--text) !important;
+      color: white !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: .5rem;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ==============================
+       HERO
+    ============================== */
+    #hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 80% 50%, #e05a2b18 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #e05a2b18; color: var(--accent);
+      padding: .35rem .85rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: '●'; font-size: .6rem; }
+    #hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+    }
+    #hero h1 em { font-style: italic; color: var(--accent); }
+    #hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600; font-size: .95rem;
+      cursor: pointer; border: none;
+      transition: all .25s;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #c94d20; transform: translateY(-2px); box-shadow: 0 8px 24px #e05a2b40; }
+    .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
+    .btn-outline:hover { border-color: var(--text); background: var(--text); color: white; }
+    .hero-img {
+      position: relative;
+    }
+    .hero-img img {
+      border-radius: 24px;
+      width: 100%;
+      object-fit: cover; height: 500px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+    }
+    .hero-badge {
+      position: absolute; bottom: -20px; left: -20px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-badge-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; color: var(--accent); line-height: 1;
+    }
+    .hero-badge-text { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+    .hero-badge-text strong { display: block; color: var(--text); font-size: .9rem; }
+
+    /* ==============================
+       SECTION BASE
+    ============================== */
+    section { padding: 5rem 6vw; }
+    section:nth-child(even) { background: var(--bg2); }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing: -.5px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: var(--muted); font-size: 1.05rem;
+      line-height: 1.7; max-width: 580px;
+      margin-bottom: 3rem;
+    }
+
+    /* ==============================
+       STATS STRIP
+    ============================== */
+    #stats {
+      background: var(--text);
+      padding: 3rem 6vw;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem; color: var(--accent);
+    }
+    .stat-label { color: #ffffff88; font-size: .88rem; margin-top: .25rem; }
+
+    /* ==============================
+       TIPOS DE BULLYING
+    ============================== */
+    .tipos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .tipo-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .tipo-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .tipo-card.fisico::before { background: #e74c3c; }
+    .tipo-card.verbal::before { background: #f39c12; }
+    .tipo-card.psico::before { background: #9b59b6; }
+    .tipo-card.cyber::before { background: #2b7fe0; }
+    .tipo-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+    .tipo-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .tipo-card h3 { font-weight: 700; margin-bottom: .5rem; }
+    .tipo-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ==============================
+       COMO IDENTIFICAR — ACORDEÃO
+    ============================== */
+    .accordion { max-width: 680px; }
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: .75rem;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .acc-header {
+      width: 100%; text-align: left;
+      background: none; border: none; cursor: pointer;
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 600; font-size: 1rem; color: var(--text);
+      transition: background .2s;
+    }
+    .acc-header:hover { background: var(--bg2); }
+    .acc-arrow {
+      font-size: 1.2rem; transition: transform .3s; display: inline-block;
+    }
+    .acc-body {
+      max-height: 0; overflow: hidden; transition: max-height .35s ease;
+    }
+    .acc-body-inner {
+      padding: 0 1.5rem 1.25rem;
+      color: var(--muted); font-size: .95rem; line-height: 1.7;
+    }
+    .acc-body-inner ul { padding-left: 1.2rem; list-style: disc; }
+    .acc-body-inner ul li { margin-bottom: .35rem; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+    .acc-item.open .acc-body { max-height: 400px; }
+
+    /* ==============================
+       PREVENÇÃO
+    ============================== */
+    .prevenir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .prevenir-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+    .prevenir-tag {
+      display: inline-block;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      font-size: .75rem; font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .tag-educadores { background: #2b7fe020; color: var(--accent2); }
+    .tag-pais { background: #27ae6020; color: var(--accent3); }
+    .tag-alunos { background: #e05a2b20; color: var(--accent); }
+    .prevenir-card h3 { font-weight: 700; margin-bottom: .75rem; }
+    .prevenir-card ul { padding-left: 1.2rem; list-style: disc; }
+    .prevenir-card ul li { font-size: .9rem; color: var(--muted); margin-bottom: .4rem; line-height: 1.5; }
+
+    /* ==============================
+       AJUDA E APOIO
+    ============================== */
+    .ajuda-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contatos-list { display: flex; flex-direction: column; gap: 1rem; }
+    .contato-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .contato-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .contato-card h4 { font-weight: 700; font-size: .95rem; }
+    .contato-card p { color: var(--muted); font-size: .85rem; }
+
+    /* ==============================
+       FORMULÁRIO
+    ============================== */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .form-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block; font-weight: 600; font-size: .88rem;
+      margin-bottom: .45rem; color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit; font-size: .95rem;
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-status {
+      margin-top: 1rem; padding: 1rem;
+      border-radius: 10px; font-size: .9rem;
+      display: none;
+    }
+    .form-status.success { background: #27ae6015; color: #27ae60; border: 1px solid #27ae6040; display: block; }
+    .form-status.error { background: #e74c3c15; color: #e74c3c; border: 1px solid #e74c3c40; display: block; }
+
+    /* ==============================
+       QUIZ
+    ============================== */
+    #quiz { background: var(--text); color: white; }
+    #quiz .section-label { color: #e05a2b; }
+    #quiz .section-title { color: white; }
+    #quiz .section-desc { color: #ffffff88; }
+    .quiz-card {
+      background: #ffffff0f;
+      border: 1px solid #ffffff18;
+      border-radius: var(--radius);
+      padding: 2rem;
+      max-width: 680px;
+    }
+    .quiz-progress {
+      display: flex; gap: .5rem; margin-bottom: 1.5rem;
+    }
+    .quiz-dot {
+      flex: 1; height: 4px; border-radius: 2px;
+      background: #ffffff20;
+      transition: background .3s;
+    }
+    .quiz-dot.done { background: var(--accent); }
+    .quiz-question {
+      display: none;
+      animation: fadeIn .3s ease;
+    }
+    .quiz-question.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .quiz-q-num {
+      font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .quiz-q-text {
+      font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: .75rem; }
+    .quiz-option {
+      background: #ffffff0a; border: 1.5px solid #ffffff20;
+      border-radius: 10px; padding: .9rem 1.2rem;
+      cursor: pointer; display: flex; align-items: center; gap: 1rem;
+      font-size: .95rem;
+      transition: all .2s;
+    }
+    .quiz-option:hover { border-color: var(--accent); background: #e05a2b15; }
+    .quiz-option.selected { border-color: var(--accent); background: #e05a2b25; }
+    .quiz-option.correct { border-color: #27ae60; background: #27ae6020; }
+    .quiz-option.wrong { border-color: #e74c3c; background: #e74c3c15; }
+    .quiz-opt-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid #ffffff30;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; flex-shrink: 0;
+      transition: all .2s;
+    }
+    .quiz-option.selected .quiz-opt-circle,
+    .quiz-option.correct .quiz-opt-circle { border-color: var(--accent); color: var(--accent); }
+    .quiz-actions {
+      margin-top: 1.5rem; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .btn-quiz {
+      background: var(--accent); color: white;
+      border: none; cursor: pointer;
+      padding: .75rem 2rem; border-radius: 999px;
+      font-weight: 700; font-size: .95rem;
+      font-family: inherit;
+      transition: background .2s, transform .2s;
+    }
+    .btn-quiz:hover { background: #c94d20; transform: translateY(-2px); }
+    .btn-quiz:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .quiz-result {
+      text-align: center; padding: 2rem 0;
+      display: none;
+    }
+    .quiz-score {
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem; color: var(--accent); line-height: 1;
+    }
+    .quiz-score-label { font-size: 1rem; color: #ffffff80; margin: .5rem 0 1rem; }
+    .quiz-result-msg { font-size: 1.1rem; line-height: 1.6; color: #ffffffcc; }
+    .quiz-restart {
+      margin-top: 1.5rem; background: transparent;
+      border: 2px solid #ffffff30; color: white;
+      padding: .7rem 1.5rem; border-radius: 999px;
+      cursor: pointer; font-family: inherit; font-size: .9rem;
+      font-weight: 600; transition: all .2s;
+    }
+    .quiz-restart:hover { border-color: white; background: white; color: var(--text); }
+
+    /* ==============================
+       FAQ
+    ============================== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem; max-width: 900px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .faq-item h4 { font-weight: 700; margin-bottom: .5rem; font-size: .95rem; }
+    .faq-item p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ==============================
+       CTA
+    ============================== */
+    #cta {
+      background: linear-gradient(135deg, var(--accent) 0%, #c94d20 100%);
+      color: white; text-align: center;
+      padding: 6rem 6vw;
+    }
+    #cta .section-label { color: #ffffff88; }
+    #cta .section-title { color: white; max-width: 600px; margin: 0 auto 1rem; }
+    #cta p { color: #ffffffcc; font-size: 1.05rem; margin-bottom: 2.5rem; }
+    .cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-white { background: white; color: var(--accent); font-weight: 700; }
+    .btn-white:hover { background: var(--bg); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: white; border: 2px solid #ffffff50; font-weight: 600; }
+    .btn-ghost:hover { border-color: white; background: #ffffff15; }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    footer {
+      background: var(--text); color: #ffffff60;
+      padding: 3rem 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .logo { color: white; font-size: 1.2rem; }
+    footer p { font-size: .85rem; }
+
+    /* ==============================
+       TOAST NOTIFICATION
+    ============================== */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--text); color: white;
+      padding: 1rem 1.5rem; border-radius: 12px;
+      font-size: .9rem; box-shadow: 0 8px 32px rgba(0,0,0,.25);
+      transform: translateY(100px); opacity: 0;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      z-index: 1000; max-width: 320px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left: 4px solid #27ae60; }
+    .toast.error { border-left: 4px solid #e74c3c; }
+
+    /* ==============================
+       ANIMAÇÕES ENTRADA
+    ============================== */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ==============================
+       RESPONSIVO
+    ============================== */
+    @media (max-width: 768px) {
+      header { padding: 0 1rem; }
+      nav { display: none; position: absolute; top: 64px; left: 0; right: 0;
+            flex-direction: column; background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem; z-index: 99; }
+      nav.open { display: flex; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; min-height: auto; gap: 2rem; }
+      .hero-img { display: none; }
+      #stats { grid-template-columns: repeat(2, 1fr); }
+      .ajuda-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 3rem 1.5rem; }
+      #cta { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Sem<span>Bullying</span></div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="main-nav">
+      <a href="#oque">O que é?</a>
+      <a href="#tipos">Tipos</a>
+      <a href="#identificar">Identificar</a>
+      <a href="#prevenir">Prevenir</a>
+      <a href="#ajuda">Ajuda</a>
+      <a href="#quiz" class="nav-quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content fade-up">
+      <div class="hero-tag">Portal de Conscientização</div>
+      <h1>Juntos contra o <em>bullying</em> nas escolas</h1>
+      <p>Informação, prevenção e apoio para vítimas, educadores, pais e toda a comunidade escolar.</p>
+      <div class="hero-actions">
+        <a href="#oque" class="btn btn-primary">Saiba mais →</a>
+        <a href="#ajuda" class="btn btn-outline">Preciso de ajuda</a>
+      </div>
+    </div>
+    <div class="hero-img fade-up">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Jovens em ambiente escolar" />
+      <div class="hero-badge">
+        <div class="hero-badge-num">30%</div>
+        <div class="hero-badge-text">
+          <strong>dos estudantes</strong>
+          já sofreram bullying no Brasil
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTATÍSTICAS -->
+  <div id="stats">
+    <div class="stat-item fade-up">
+      <div class="stat-num">7M+</div>
+      <div class="stat-label">alunos afetados no Brasil</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">são vítimas de cyberbullying</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">não contam para ninguém</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">3x</div>
+      <div class="stat-label">mais risco de depressão</div>
+    </div>
+  </div>
+
+  <!-- O QUE É BULLYING -->
+  <section id="oque">
+    <div class="section-label">Entenda</div>
+    <h2 class="section-title">O que é bullying?</h2>
+    <p class="section-desc">
+      Bullying é qualquer comportamento agressivo, intencional e repetido que causa dano a outra pessoa.
+      Diferente de conflitos normais, envolve desequilíbrio de poder entre agressor e vítima.
+    </p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem;">
+      <div class="tipo-card fade-up" style="border-top: 4px solid var(--accent);">
+        <div class="tipo-icon">🎯</div>
+        <h3>Intencional</h3>
+        <p>O agressor age com a intenção deliberada de causar dano, humilhar ou intimidar.</p>
+      </div>
+      <div class="tipo-card fade-up" style="border-top: 4px solid var(--accent2);">
+        <div class="tipo-icon">🔁</div>
+        <h3>Repetitivo</h3>
+        <p>Não é um episódio isolado — ocorre de forma continuada ao longo do tempo.</p>
+      </div>
+      <div class="tipo-card fade-up" style="border-top: 4px solid #9b59b6;">
+        <div class="tipo-icon">⚖️</div>
+        <h3>Desequilíbrio de poder</h3>
+        <p>A vítima tem dificuldade de se defender, seja fisicamente, socialmente ou emocionalmente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOS -->
+  <section id="tipos">
+    <div class="section-label">Reconheça</div>
+    <h2 class="section-title">Tipos de bullying</h2>
+    <p class="section-desc">O bullying pode acontecer de diversas formas. Conhecer cada tipo é o primeiro passo para combatê-lo.</p>
+    <div class="tipos-grid">
+      <div class="tipo-card fisico fade-up">
+        <div class="tipo-icon">👊</div>
+        <h3>Físico</h3>
+        <p>Empurrões, tapas, chutes, danos ao material da vítima e outras formas de agressão corporal.</p>
+      </div>
+      <div class="tipo-card verbal fade-up">
+        <div class="tipo-icon">🗣️</div>
+        <h3>Verbal</h3>
+        <p>Apelidos humilhantes, xingamentos, ameaças e humilhações públicas repetidas.</p>
+      </div>
+      <div class="tipo-card psico fade-up">
+        <div class="tipo-icon">🧠</div>
+        <h3>Psicológico / Relacional</h3>
+        <p>Exclusão social, espalhamento de rumores, manipulação e isolamento da vítima do grupo.</p>
+      </div>
+      <div class="tipo-card cyber fade-up">
+        <div class="tipo-icon">📱</div>
+        <h3>Cyberbullying</h3>
+        <p>Mensagens ofensivas, exposição de fotos sem consentimento, perfis falsos e assédio online.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO IDENTIFICAR -->
+  <section id="identificar">
+    <div class="section-label">Fique atento</div>
+    <h2 class="section-title">Como identificar o bullying?</h2>
+    <p class="section-desc">Reconhecer os sinais é essencial para agir a tempo e proteger quem precisa de ajuda.</p>
+    <div class="accordion" id="accordion">
+      <div class="acc-item open">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          Sinais em quem sofre bullying
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul>
+              <li>Mudanças repentinas de humor, ansiedade ou depressão</li>
+              <li>Queda no rendimento escolar sem causa aparente</li>
+              <li>Recusa em ir à escola ou ao ambiente social</li>
+              <li>Machucados físicos inexplicados ou roupas rasgadas</li>
+              <li>Pesadelos, insônia ou perda de apetite</li>
+              <li>Comportamento retraído e perda de interesse em atividades</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          Sinais de quem pratica bullying
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul>
+              <li>Prazer ao humilhar ou dominar outras pessoas</li>
+              <li>Dificuldade de empatia e baixa tolerância à frustração</li>
+              <li>Histórico de envolvimento em brigas ou conflitos</li>
+              <li>Necessidade de popularidade por meio do medo alheio</li>
+              <li>Culpa os outros por seus problemas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          Sinais no ambiente escolar
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul>
+              <li>Alunos que se isolam nos intervalos</li>
+              <li>Grupos que excluem sistematicamente colegas</li>
+              <li>Apelidos maldosos sendo usados abertamente</li>
+              <li>Clima de medo e tensão em determinados espaços</li>
+              <li>Queda geral nos indicadores de bem-estar da turma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO PREVENIR -->
+  <section id="prevenir">
+    <div class="section-label">Ação</div>
+    <h2 class="section-title">Como prevenir o bullying?</h2>
+    <p class="section-desc">A prevenção exige o envolvimento de toda a comunidade. Cada papel é importante.</p>
+    <div class="prevenir-grid">
+      <div class="prevenir-card fade-up">
+        <span class="prevenir-tag tag-educadores">🏫 Educadores</span>
+        <h3>Para educadores</h3>
+        <ul>
+          <li>Criar e reforçar regras claras de convivência</li>
+          <li>Promover rodas de diálogo e escuta ativa</li>
+          <li>Capacitar-se para identificar e intervir rapidamente</li>
+          <li>Integrar a temática no currículo escolar</li>
+          <li>Criar canais seguros de denúncia anônima</li>
+        </ul>
+      </div>
+      <div class="prevenir-card fade-up">
+        <span class="prevenir-tag tag-pais">👨‍👩‍👧 Pais e responsáveis</span>
+        <h3>Para pais</h3>
+        <ul>
+          <li>Conversar abertamente com os filhos sobre relacionamentos</li>
+          <li>Monitorar o uso das redes sociais com diálogo, não controle</li>
+          <li>Manter contato frequente com a escola</li>
+          <li>Ensinar empatia e resolução pacífica de conflitos</li>
+          <li>Ouvir sem julgamento quando a criança se abrir</li>
+        </ul>
+      </div>
+      <div class="prevenir-card fade-up">
+        <span class="prevenir-tag tag-alunos">🎒 Estudantes</span>
+        <h3>Para estudantes</h3>
+        <ul>
+          <li>Não ser espectador silencioso — denuncie</li>
+          <li>Incluir colegas que estão sozinhos</li>
+          <li>Usar as redes sociais com responsabilidade</li>
+          <li>Procurar um adulto de confiança ao ver ou sofrer bullying</li>
+          <li>Tratar todos com o respeito que você gostaria de receber</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJUDA E APOIO -->
+  <section id="ajuda">
+    <div class="section-label">Apoio</div>
+    <h2 class="section-title">Ajuda e Apoio</h2>
+    <p class="section-desc">Se você ou alguém que conhece está passando por isso, existem canais prontos para ajudar.</p>
+    <div class="ajuda-grid">
+      <div>
+        <div class="contatos-list">
+          <div class="contato-card fade-up">
+            <div class="contato-icon">📞</div>
+            <div>
+              <h4>Disque 100</h4>
+              <p>Denúncias de violações dos direitos humanos — gratuito, 24h</p>
+            </div>
+          </div>
+          <div class="contato-card fade-up">
+            <div class="contato-icon">🧒</div>
+            <div>
+              <h4>Conselho Tutelar</h4>
+              <p>Proteção de crianças e adolescentes — atendimento presencial no município</p>
+            </div>
+          </div>
+          <div class="contato-card fade-up">
+            <div class="contato-icon">🏥</div>
+            <div>
+              <h4>CVV — Centro de Valorização da Vida</h4>
+              <p>Apoio emocional pelo telefone 188 ou chat cvv.org.br</p>
+            </div>
+          </div>
+          <div class="contato-card fade-up">
+            <div class="contato-icon">🏫</div>
+            <div>
+              <h4>Coordenação da Escola</h4>
+              <p>Primeiro ponto de contato para casos dentro do ambiente escolar</p>
+            </div>
+          </div>
+          <div class="contato-card fade-up">
+            <div class="contato-icon">⚖️</div>
+            <div>
+              <h4>Delegacia de Proteção</h4>
+              <p>Para casos graves com agressão física ou cyberbullying persistente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="form-card fade-up">
+          <h3>📬 Formulário de Contato</h3>
+          <form id="form-contato">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nome (opcional)</label>
+                <input type="text" name="nome" placeholder="Seu nome ou apelido" />
+              </div>
+              <div class="form-group">
+                <label>Email (opcional)</label>
+                <input type="email" name="email" placeholder="para@contato.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Categoria</label>
+              <select name="categoria">
+                <option value="denuncia">Denúncia de bullying</option>
+                <option value="apoio">Solicitação de apoio</option>
+                <option value="parceria">Parceria para campanha</option>
+                <option value="outro">Outro assunto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensagem *</label>
+              <textarea name="mensagem" placeholder="Descreva o que aconteceu ou como podemos ajudar..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content: center;">
+              Enviar mensagem →
+            </button>
+            <div class="form-status" id="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="section-label">Teste seus conhecimentos</div>
+    <h2 class="section-title">Quiz sobre Bullying</h2>
+    <p class="section-desc">Responda às perguntas abaixo e descubra o quanto você sabe sobre como prevenir o bullying.</p>
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quiz-progress">
+        <div class="quiz-dot done"></div>
+        <div class="quiz-dot"></div>
+        <div class="quiz-dot"></div>
+        <div class="quiz-dot"></div>
+        <div class="quiz-dot"></div>
+      </div>
+      <div id="quiz-questions">
+        <!-- Q1 -->
+        <div class="quiz-question active" data-correct="1">
+          <div class="quiz-q-num">Pergunta 1 de 5</div>
+          <div class="quiz-q-text">Bullying é necessariamente um ato único e isolado?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectOption(this, 0)">
+              <div class="quiz-opt-circle">A</div> Verdadeiro — um ato já é bullying
+            </div>
+            <div class="quiz-option" onclick="selectOption(this, 1)">
+              <div class="quiz-opt-circle">B</div> Falso — envolve repetição intencional
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <span></span>
+            <button class="btn-quiz" onclick="nextQuestion()" disabled id="btn-next-1">Próxima →</button>
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div class="quiz-question" data-correct="0">
+          <div class="quiz-q-num">Pergunta 2 de 5</div>
+          <div class="quiz-q-text">Excluir alguém sistematicamente de brincadeiras e grupos é uma forma de bullying?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectOption(this, 0)">
+              <div class="quiz-opt-circle">A</div> Sim — é bullying psicológico/relacional
+            </div>
+            <div class="quiz-option" onclick="selectOption(this, 1)">
+              <div class="quiz-opt-circle">B</div> Não — é apenas um desentendimento normal
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <span></span>
+            <button class="btn-quiz" onclick="nextQuestion()" disabled>Próxima →</button>
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div class="quiz-question" data-correct="1">
+          <div class="quiz-q-num">Pergunta 3 de 5</div>
+          <div class="quiz-q-text">Cyberbullying ocorre apenas em redes sociais?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectOption(this, 0)">
+              <div class="quiz-opt-circle">A</div> Verdadeiro — só acontece no Instagram, TikTok etc.
+            </div>
+            <div class="quiz-option" onclick="selectOption(this, 1)">
+              <div class="quiz-opt-circle">B</div> Falso — ocorre em qualquer ambiente digital
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <span></span>
+            <button class="btn-quiz" onclick="nextQuestion()" disabled>Próxima →</button>
+          </div>
+        </div>
+        <!-- Q4 -->
+        <div class="quiz-question" data-correct="0">
+          <div class="quiz-q-num">Pergunta 4 de 5</div>
+          <div class="quiz-q-text">Quem testemunha o bullying sem agir também contribui para o problema?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectOption(this, 0)">
+              <div class="quiz-opt-circle">A</div> Sim — o silêncio encoraja o agressor
+            </div>
+            <div class="quiz-option" onclick="selectOption(this, 1)">
+              <div class="quiz-opt-circle">B</div> Não — é responsabilidade só dos adultos agir
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <span></span>
+            <button class="btn-quiz" onclick="nextQuestion()" disabled>Próxima →</button>
+          </div>
+        </div>
+        <!-- Q5 -->
+        <div class="quiz-question" data-correct="0">
+          <div class="quiz-q-num">Pergunta 5 de 5</div>
+          <div class="quiz-q-text">Vítimas de bullying têm maior risco de desenvolver problemas de saúde mental?</div>
+          <div class="quiz-options">
+            <div class="quiz-option" onclick="selectOption(this, 0)">
+              <div class="quiz-opt-circle">A</div> Sim — inclusive depressão e ansiedade
+            </div>
+            <div class="quiz-option" onclick="selectOption(this, 1)">
+              <div class="quiz-opt-circle">B</div> Não — é algo passageiro sem consequências
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <span></span>
+            <button class="btn-quiz" onclick="finishQuiz()" disabled>Ver resultado →</button>
+          </div>
+        </div>
+      </div>
+      <!-- Resultado -->
+      <div class="quiz-result" id="quiz-result">
+        <div class="quiz-score" id="quiz-score">0/5</div>
+        <div class="quiz-score-label">acertos</div>
+        <div class="quiz-result-msg" id="quiz-result-msg"></div>
+        <button class="quiz-restart" onclick="restartQuiz()">🔄 Refazer quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-label">Dúvidas frequentes</div>
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <div class="faq-grid">
+      <div class="faq-item fade-up">
+        <h4>Bullying tem consequências legais no Brasil?</h4>
+        <p>Sim. A Lei 13.185/2015 institui o Programa de Combate ao Bullying e obriga escolas a agirem. Em casos graves, o agressor pode responder pelo ECA ou Código Penal.</p>
+      </div>
+      <div class="faq-item fade-up">
+        <h4>O que fazer se a escola não tomar providências?</h4>
+        <p>Documente os casos com datas e provas, acione o Conselho Tutelar e o Ministério Público. Pais podem exigir ação pela via administrativa ou judicial.</p>
+      </div>
+      <div class="faq-item fade-up">
+        <h4>Bater de volta resolve o problema?</h4>
+        <p>Não. A violência física agrava a situação e pode trazer consequências legais para a vítima. O correto é buscar apoio de adultos e canais de denúncia.</p>
+      </div>
+      <div class="faq-item fade-up">
+        <h4>Como ajudar um amigo que sofre bullying?</h4>
+        <p>Ouça sem julgamento, incentive-o a contar para um adulto de confiança, não o deixe isolado e, se necessário, busque ajuda de um educador ou responsável.</p>
+      </div>
+      <div class="faq-item fade-up">
+        <h4>Bullying e brincadeira são a mesma coisa?</h4>
+        <p>Não. Brincadeiras saudáveis são recíprocas e não causam sofrimento. Bullying é unilateral, intencional e repetido — a "vítima" não acha graça.</p>
+      </div>
+      <div class="faq-item fade-up">
+        <h4>Quem agride é sempre o mais forte fisicamente?</h4>
+        <p>Não necessariamente. O desequilíbrio de poder pode ser social (popularidade), numérico (grupo vs. indivíduo) ou digital, sem envolver força física.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="section-label">Faça parte</div>
+    <h2 class="section-title">Seja parte da mudança</h2>
+    <p>Compartilhe, denuncie, apoie. Cada atitude conta para criar escolas e comunidades mais seguras para todos.</p>
+    <div class="cta-buttons">
+      <a href="#ajuda" class="btn btn-white">📬 Entrar em contato</a>
+      <a href="#quiz" class="btn btn-ghost">✏️ Fazer o quiz</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Sem<span style="color:#ffffff60;">Bullying</span></div>
+    <p>Portal educativo de prevenção ao bullying — 2025</p>
+    <p>Conteúdo informativo. Em caso de emergência, ligue 190 ou 188.</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==============================
+    // NAVEGAÇÃO MOBILE
+    // ==============================
+    function toggleMenu() {
+      document.getElementById('main-nav').classList.toggle('open');
+    }
+
+    // ==============================
+    // ACORDEÃO
+    // ==============================
+    function toggleAcc(btn) {
+      const item = btn.closest('.acc-item');
+      item.classList.toggle('open');
+    }
+
+    // ==============================
+    // SCROLL ANIMATIONS
+    // ==============================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ==============================
+    // QUIZ
+    // ==============================
+    let currentQ = 0;
+    let score = 0;
+    const questions = document.querySelectorAll('.quiz-question');
+    const dots = document.querySelectorAll('.quiz-dot');
+
+    function selectOption(el, answer) {
+      const qEl = el.closest('.quiz-question');
+      // limpa seleções anteriores
+      qEl.querySelectorAll('.quiz-option').forEach(o => {
+        o.classList.remove('selected','correct','wrong');
+      });
+      el.classList.add('selected');
+      // habilita botão next
+      const btn = qEl.querySelector('.btn-quiz');
+      btn.disabled = false;
+      // guarda resposta
+      qEl.dataset.answer = answer;
+    }
+
+    function nextQuestion() {
+      const q = questions[currentQ];
+      const chosen = parseInt(q.dataset.answer ?? '-1');
+      const correct = parseInt(q.dataset.correct);
+      // marca certo/errado
+      q.querySelectorAll('.quiz-option').forEach((o, i) => {
+        if (o.classList.contains('selected')) {
+          o.classList.remove('selected');
+          o.classList.add(chosen === correct ? 'correct' : 'wrong');
+        }
+      });
+      if (chosen === correct) score++;
+      // avança
+      currentQ++;
+      if (currentQ < questions.length) {
+        setTimeout(() => {
+          questions[currentQ - 1].classList.remove('active');
+          questions[currentQ].classList.add('active');
+          dots[currentQ].classList.add('done');
+        }, 600);
+      }
+    }
+
+    function finishQuiz() {
+      const q = questions[currentQ];
+      const chosen = parseInt(q.dataset.answer ?? '-1');
+      const correct = parseInt(q.dataset.correct);
+      q.querySelectorAll('.quiz-option').forEach(o => {
+        if (o.classList.contains('selected')) {
+          o.classList.remove('selected');
+          o.classList.add(chosen === correct ? 'correct' : 'wrong');
+        }
+      });
+      if (chosen === correct) score++;
+
+      setTimeout(() => {
+        document.getElementById('quiz-questions').style.display = 'none';
+        const resultEl = document.getElementById('quiz-result');
+        resultEl.style.display = 'block';
+        document.getElementById('quiz-score').textContent = `${score}/5`;
+
+        const msgs = [
+          [0,1,"Está começando! Explore o site e aprenda mais sobre bullying. 📚"],
+          [2,3,"Bom caminho! Você já conhece bastante, mas ainda tem o que aprender. 👍"],
+          [4,5,"Excelente! Você está muito bem informado sobre bullying. Parabéns! 🏆"]
+        ];
+        const m = msgs.find(([min,max]) => score >= min && score <= max);
+        document.getElementById('quiz-result-msg').textContent = m[2];
+
+        // Envia resultado para backend
+        fetch('/quiz-resultado', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pontuacao: score, total: 5, data: new Date().toISOString() })
+        }).catch(() => {}); // silencioso se backend não estiver rodando
+      }, 800);
+    }
+
+    function restartQuiz() {
+      score = 0; currentQ = 0;
+      questions.forEach((q, i) => {
+        q.classList.remove('active');
+        delete q.dataset.answer;
+        q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected','correct','wrong'));
+        q.querySelectorAll('.btn-quiz').forEach(b => b.disabled = true);
+      });
+      dots.forEach((d, i) => { if (i > 0) d.classList.remove('done'); });
+      questions[0].classList.add('active');
+      document.getElementById('quiz-questions').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+    }
+
+    // ==============================
+    // FORMULÁRIO DE CONTATO
+    // ==============================
+    document.getElementById('form-contato').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const statusEl = document.getElementById('form-status');
+
+      try {
+        const res = await fetch('/contato', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          showToast('✅ ' + result.mensagem, 'success');
+          statusEl.className = 'form-status success';
+          statusEl.textContent = '✅ Mensagem enviada com sucesso! Entraremos em contato em breve.';
+          form.reset();
+        } else {
+          throw new Error('Erro no servidor');
+        }
+      } catch (err) {
+        // Funciona mesmo sem backend (modo offline)
+        showToast('⚠️ Backend offline. Mensagem salva localmente.', 'error');
+        statusEl.className = 'form-status error';
+        statusEl.textContent = '⚠️ Não foi possível conectar ao servidor. Tente o telefone 188 ou Disque 100.';
+
+        // Salva localmente como fallback
+        const saved = JSON.parse(localStorage.getItem('mensagens') || '[]');
+        saved.push({ ...data, data: new Date().toISOString() });
+        localStorage.setItem('mensagens', JSON.stringify(saved));
+      }
+    });
+
+    // ==============================
+    // TOAST
+    // ==============================
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    // ==============================
+    // ACTIVE NAV LINK ON SCROLL
+    // ==============================
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 80) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
